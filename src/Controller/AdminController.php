@@ -311,15 +311,23 @@ class AdminController extends AbstractController
     {
         if ($request->isMethod('POST')) {
             $guichetId = $request->request->get('guichet_id');
-            $agilisteId = $request->request->get('agiliste_id');
-            $serviceId = $request->request->get('service_id');
-            $statut = $request->request->get('statut');
+
+            $allAgiliste = $request->request->all('agiliste_id');
+            $agilisteId = is_array($allAgiliste) ? ($allAgiliste[$guichetId] ?? null) : $request->request->get('agiliste_id');
+
+            $allService = $request->request->all('service_id');
+            $serviceId = is_array($allService) ? ($allService[$guichetId] ?? null) : $request->request->get('service_id');
+
+            $allStatut = $request->request->all('statut');
+            $statut = is_array($allStatut) ? ($allStatut[$guichetId] ?? null) : $request->request->get('statut');
 
             $guichet = $guichetRepo->find($guichetId);
             if ($guichet) {
                 $guichet->setAgiliste($agilisteId ? $userRepo->find($agilisteId) : null);
                 $guichet->setTypeService($serviceId ? $serviceRepo->find($serviceId) : null);
-                $guichet->setStatut($statut);
+                if ($statut) {
+                    $guichet->setStatut($statut);
+                }
                 $em->flush();
 
                 $this->addFlash('success', 'Guichet ' . $guichet->getNumero() . ' mis à jour.');

@@ -15,17 +15,19 @@
                     <p class="text-muted mb-0">Statistiques et supervision en temps réel des files d'attente et services.</p>
                 </div>
                 <div class="d-flex gap-2">
-                    {% if is_granted('ROLE_ADMIN') %}
-    <a href="{{ path('app_admin_users') }}" class="btn btn-outline-primary rounded-pill"><i class="bi bi-people me-1"></i> Utilisateurs</a>
-    <a href="{{ path('app_admin_logs') }}" class="btn btn-outline-secondary rounded-pill"><i class="bi bi-shield-lock me-1"></i> Logs</a>
-{% endif %}
-{% if is_granted('ROLE_GERANT') %}
-    <a href="{{ path('app_admin_guichets') }}" class="btn btn-primary rounded-pill"><i class="bi bi-display me-1"></i> Guichets</a>
-    <a href="{{ path('app_admin_reclamations') }}" class="btn btn-warning text-dark rounded-pill"><i class="bi bi-chat-left-text me-1"></i> Réclamations</a>
-    <a href="{{ path('app_admin_rendezvous') }}" class="btn btn-success rounded-pill"><i class="bi bi-calendar-check me-1"></i> Rendez‑vous</a>
-    <a href="{{ path('google_calendar_events') }}" class="btn btn-outline-success rounded-pill"><i class="bi bi-google me-1"></i> Google Calendar</a>
-    <a href="{{ path('connect_google_calendar_start') }}" class="btn btn-outline-dark rounded-pill"><i class="bi bi-link-45deg me-1"></i> Connecter Google</a>
-{% endif %}              </div>
+                    {% if is_granted('ROLE_ADMIN') or is_granted('ROLE_GERANT') %}
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <a href="{{ path('app_admin_users') }}" class="btn btn-outline-primary rounded-pill"><i class="bi bi-people me-1"></i> Utilisateurs</a>
+                            <a href="{{ path('app_admin_logs') }}" class="btn btn-outline-secondary rounded-pill"><i class="bi bi-shield-lock me-1"></i> Logs</a>
+                        {% endif %}
+                        <a href="{{ path('app_admin_guichets') }}" class="btn btn-primary rounded-pill"><i class="bi bi-display me-1"></i> Guichets</a>
+                        <a href="{{ path('app_admin_reclamations') }}" class="btn btn-warning text-dark rounded-pill"><i class="bi bi-chat-left-text me-1"></i> Réclamations</a>
+                        <a href="{{ path('app_admin_rendezvous') }}" class="btn btn-success rounded-pill"><i class="bi bi-calendar-check me-1"></i> Rendez‑vous</a>
+                        {% if is_granted('ROLE_GERANT') %}
+                            <a href="{{ path('google_calendar_events') }}" class="btn btn-outline-success rounded-pill"><i class="bi bi-google me-1"></i> Google Calendar</a>
+                            <a href="{{ path('connect_google_calendar_start') }}" class="btn btn-outline-dark rounded-pill"><i class="bi bi-link-45deg me-1"></i> Connecter Google</a>
+                        {% endif %}
+                    {% endif %}              </div>
             </div>
         </div>
     </div>

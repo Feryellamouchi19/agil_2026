@@ -53,6 +53,7 @@
 
     <div class="card-body p-4">
         <div class="table-responsive">
+        <form method="post" action="{{ path('app_admin_guichet_update') }}">
             <table class="table table-hover align-middle">
                 <thead class="table-light">
                     <tr>
@@ -66,42 +67,39 @@
                 <tbody>
                     {% for g in guichets %}
                     <tr>
-                        <form method="post" action="{{ path('app_admin_guichet_update') }}">
-                            <input type="hidden" name="guichet_id" value="{{ g.id }}">
-                            <td class="fw-bold text-primary fs-5">{{ g.numero }}</td>
-                            <td>
-                                <select name="service_id" class="form-select form-select-sm">
-                                    <option value="">-- Aucun --</option>
-                                    {% for s in services %}
-                                        <option value="{{ s.id }}" {% if g.typeService and g.typeService.id == s.id %}selected{% endif %}>
-                                            {{ s.nomService }}
-                                        </option>
-                                    {% endfor %}
-                                </select>
-                            </td>
-                            <td>
-                                <select name="agiliste_id" class="form-select form-select-sm">
-                                    <option value="">-- Aucun --</option>
-                                    {% for a in agilistes %}
-                                        <option value="{{ a.id }}" {% if g.agiliste and g.agiliste.id == a.id %}selected{% endif %}>
-                                            {{ a.prenom }} {{ a.nom }} ({{ a.email }})
-                                        </option>
-                                    {% endfor %}
-                                </select>
-                            </td>
-                            <td>
-                                <select name="statut" class="form-select form-select-sm">
-                                    <option value="Ouvert" {% if g.statut == 'Ouvert' %}selected{% endif %}>Ouvert</option>
-                                    <option value="Fermé" {% if g.statut == 'Fermé' %}selected{% endif %}>Fermé</option>
-                                    <option value="En pause" {% if g.statut == 'En pause' %}selected{% endif %}>En pause</option>
-                                </select>
-                            </td>
-                            <td class="text-end">
-                                <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3">
-                                    <i class="bi bi-save me-1"></i> Enregistrer
-                                </button>
-                            </td>
-                        </form>
+                        <td class="fw-bold text-primary fs-5">{{ g.numero }}</td>
+                        <td>
+                            <select name="service_id[{{ g.id }}]" class="form-select form-select-sm">
+                                <option value="">-- Aucun --</option>
+                                {% for s in services %}
+                                    <option value="{{ s.id }}" {% if g.typeService and g.typeService.id == s.id %}selected{% endif %}>
+                                        {{ s.nomService }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                        <td>
+                            <select name="agiliste_id[{{ g.id }}]" class="form-select form-select-sm">
+                                <option value="">-- Aucun --</option>
+                                {% for a in agilistes %}
+                                    <option value="{{ a.id }}" {% if g.agiliste and g.agiliste.id == a.id %}selected{% endif %}>
+                                        {{ a.prenom }} {{ a.nom }} ({{ a.email }})
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                        <td>
+                            <select name="statut[{{ g.id }}]" class="form-select form-select-sm">
+                                <option value="Ouvert" {% if g.statut == 'Ouvert' %}selected{% endif %}>Ouvert</option>
+                                <option value="Fermé" {% if g.statut == 'Fermé' %}selected{% endif %}>Fermé</option>
+                                <option value="En pause" {% if g.statut == 'En pause' %}selected{% endif %}>En pause</option>
+                            </select>
+                        </td>
+                        <td class="text-end">
+                            <button type="submit" name="guichet_id" value="{{ g.id }}" class="btn btn-sm btn-primary rounded-pill px-3">
+                                <i class="bi bi-save me-1"></i> Enregistrer
+                            </button>
+                        </td>
                     </tr>
                     {% else %}
                     <tr>
@@ -113,6 +111,7 @@
                     {% endfor %}
                 </tbody>
             </table>
+        </form>
         </div>
     </div>
 </div>
