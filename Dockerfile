@@ -1,10 +1,10 @@
 FROM php:8.2-cli
 
-# Installation des dépendances système et extensions PHP pour Symfony + MySQL
-RUN apt-get update && apt-get install -y \
-    git unzip libzip-dev libicu-dev libpng-dev libonig-dev \
-    && docker-php-ext-install pdo_mysql intl zip gd opcache \
-    && rm -rf /var/lib/apt/lists/*
+# Installation rapide des extensions PHP précompilées
+COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
+RUN install-php-extensions pdo_mysql intl zip gd opcache
+
+RUN apt-get update && apt-get install -y git unzip && rm -rf /var/lib/apt/lists/*
 
 # Installation de Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
