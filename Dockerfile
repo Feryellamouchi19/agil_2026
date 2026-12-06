@@ -14,7 +14,8 @@ COPY . .
 
 # Installation des dépendances PHP (sans dev)
 ENV APP_ENV=prod
-RUN composer install --no-dev --optimize-autoloader --no-interaction
+ENV COMPOSER_ALLOW_SUPERUSER=1
+RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
 
 # Exposition du port 8080 (port par défaut attendu par Fly.io)
 EXPOSE 8080
